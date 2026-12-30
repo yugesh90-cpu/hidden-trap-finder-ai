@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Trap Finder AI — Terms &amp; Conditions Translator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M16 7l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10v-5l7-3z' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M13 16l2 2 4-4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <!-- PDF.js for PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <!-- jsPDF for PDF report generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Hidden Trap Finder</span>
+          <span class="brand-tagline">Understand Before You Agree</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Workspace</div>
+        <button class="nav-item active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="analyze">
+          <i data-lucide="file-search"></i>
+          <span class="nav-label">Analyze Document</span>
+        </button>
+        <button class="nav-item" data-page="results">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <span class="nav-label">Analysis Results</span>
+        </button>
+        <button class="nav-item" data-page="comparison">
+          <i data-lucide="git-compare"></i>
+          <span class="nav-label">AI Comparison</span>
+        </button>
+
+        <div class="nav-section-title">Library</div>
+        <button class="nav-item" data-page="samples">
+          <i data-lucide="files"></i>
+          <span class="nav-label">Sample Documents</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <i data-lucide="history"></i>
+          <span class="nav-label">Analysis History</span>
+        </button>
+
+        <div class="nav-section-title">System</div>
+        <button class="nav-item" data-page="settings">
+          <i data-lucide="settings"></i>
+          <span class="nav-label">Settings</span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <i data-lucide="info"></i>
+          <span class="nav-label">About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text">
+          <span class="status-dot offline" id="sidebarStatusDot"></span>
+          <span id="sidebarStatusText">Offline Demo Mode</span>
+        </div>
+        <button class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Sticky Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="openMobileSidebar()" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="page-heading-wrap">
+            <div class="breadcrumb" id="headerBreadcrumb">Home / Overview</div>
+            <h1 class="page-title" id="headerPageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="mode-pill" id="headerModePill">
+            <span class="status-dot offline"></span> Offline Demo Mode Active
+          </div>
+          <button class="icon-btn" onclick="navigateTo('settings')" title="Settings" aria-label="Settings">
+            <i data-lucide="settings"></i>
+          </button>
+          <div class="avatar" title="Guest User" onclick="navigateTo('about')">HT</div>
+        </div>
+      </header>
+
+      <!-- Page Content Wrapper -->
+      <main class="content-wrapper">
+        <!-- ================================================
+             1. DASHBOARD PAGE
+             ================================================ -->
+        <section class="page-section active" id="page-dashboard">
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-eyebrow"><i data-lucide="sparkles" style="width:13px;height:13px;"></i> AI Legal Document Translator</div>
+              <h2 class="hero-title">Welcome to Hidden Trap Finder AI</h2>
+              <p class="hero-subtitle">
+                Understand complicated agreements. Discover hidden conditions. Make informed decisions before you sign.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-lg hero-btn-primary" onclick="navigateTo('analyze')">
+                  <i data-lucide="file-search"></i> Analyze New Document
+                </button>
+                <button class="btn btn-lg hero-btn-secondary" onclick="navigateTo('samples')">
+                  <i data-lucide="files"></i> Explore Sample Documents
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-visual-row">
+                <span class="hero-visual-dot" style="background:#F59E0B;"></span>
+                <span>Hidden Charges &amp; Fees</span>
+              </div>
+              <div class="hero-visual-row">
+                <span class="hero-visual-dot" style="background:#818CF8;"></span>
+                <span>Data &amp; Privacy Sharing</span>
+              </div>
+              <div class="hero-visual-row">
+                <span class="hero-visual-dot" style="background:#38BDF8;"></span>
+                <span>Lock-in &amp; Exit Penalties</span>
+              </div>
+              <div class="hero-visual-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.18);font-size:0.72rem;color:rgba(255,255,255,0.75);">
+                <i data-lucide="check-circle-2" style="width:14px;height:14px;color:#4ADE80;"></i>
+                <span>Exact-Clause Verified</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner banner-info" id="dashDataNotice">
+            <i data-lucide="info"></i>
+            <div>
+              <strong>Illustrative Demo Statistics:</strong> The numbers below represent sample demonstration data until you analyze your own documents. Your real analyses are tracked locally in your browser.
+            </div>
+          </div>
+
+          <!-- 4 Stat Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Documents Analyzed</div>
+                <div class="stat-value" id="statDocsCount">6</div>
+                <div class="stat-sub">PDF, TXT &amp; pasted agreements</div>
+              </div>
+              <div class="stat-icon indigo"><i data-lucide="file-text"></i></div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">High-Risk Findings</div>
+                <div class="stat-value" id="statHighCount" style="color:var(--high);">14</div>
+                <div class="stat-sub">Penalties &amp; data sharing</div>
+              </div>
+              <div class="stat-icon high"><i data-lucide="alert-triangle"></i></div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Medium-Risk Findings</div>
+                <div class="stat-value" id="statMedCount" style="color:var(--medium);">11</div>
+                <div class="stat-sub">Fees, notices &amp; renewals</div>
+              </div>
+              <div class="stat-icon medium"><i data-lucide="shield-alert"></i></div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Detected Conditions</div>
+                <div class="stat-value" id="statTotalCount" style="color:var(--low);">32</div>
+                <div class="stat-sub">Across all 3 categories</div>
+              </div>
+              <div class="stat-icon low"><i data-lucide="check-circle-2"></i></div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Quick Actions</h3>
+              <p class="section-subtitle">Start reviewing an agreement in seconds</p>
+            </div>
+          </div>
+          <div class="quick-actions-grid">
+            <button class="action-card" onclick="navigateTo('analyze')">
+              <div class="stat-icon indigo"><i data-lucide="upload"></i></div>
+              <h3>Upload Agreement</h3>
+              <p>Upload a PDF or TXT file or paste contract text directly into the analyzer workspace.</p>
+            </button>
+            <button class="action-card" onclick="navigateTo('samples')">
+              <div class="stat-icon medium"><i data-lucide="book-open"></i></div>
+              <h3>Try Sample Document</h3>
+              <p>Explore 6 realistic demo agreements including Hostel, PG, Internship, Rental &amp; Privacy Policy.</p>
+            </button>
+            <button class="action-card" onclick="navigateTo('comparison')">
+              <div class="stat-icon low"><i data-lucide="git-compare"></i></div>
+              <h3>Compare AI Results</h3>
+              <p>View side-by-side differences between Raw AI (V0) summaries and Guardrailed AI (V1) findings.</p>
+            </button>
+          </div>
+
+          <!-- Recent Activity Table -->
+          <div class="card">
+            <div class="card-padded" style="padding-bottom:12px;">
+              <div class="section-header" style="margin-bottom:0;">
+                <div>
+                  <h3 class="section-title">Recent Activity</h3>
+                  <p class="section-subtitle">Your latest agreement scans or sample demonstrations</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('history')">View All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document Name</th>
+                    <th>Category / Source</th>
+                    <th>Analysis Date</th>
+                    <th>Analysis Mode</th>
+                    <th>Risk Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recentActivityBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             2. ANALYZE DOCUMENT PAGE
+             ================================================ -->
+        <section class="page-section" id="page-analyze">
+          <div class="analyzer-grid">
+            <!-- Left Panel: Document Input -->
+            <div class="card card-padded">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Upload Your Agreement</h2>
+                  <p class="section-subtitle">Paste text directly or upload a PDF / TXT document</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-secondary btn-sm" onclick="clearDocumentEditor()">
+                    <i data-lucide="eraser"></i> Clear
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="resetAnalysisWorkspace()">
+                    <i data-lucide="rotate-ccw"></i> Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                <div class="dropzone-icon"><i data-lucide="upload-cloud"></i></div>
+                <h4>Drag and drop your agreement here</h4>
+                <p>PDF and TXT files supported (up to 10 MB)</p>
+                <div class="dropzone-buttons" onclick="event.stopPropagation()">
+                  <button class="btn btn-primary btn-sm" onclick="document.getElementById('fileInput').click()">
+                    <i data-lucide="file-up"></i> Upload PDF
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileInput').click()">
+                    <i data-lucide="file-text"></i> Upload TXT
+                  </button>
+                  <button class="btn btn-ghost btn-sm" onclick="navigateTo('samples')">
+                    <i data-lucide="sparkles"></i> Load Sample
+                  </button>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf,.txt,application/pdf,text/plain" style="display:none;" />
+              </div>
+
+              <div class="file-meta-bar" id="fileMetaBar" style="display:none;">
+                <div class="file-meta-name">
+                  <i data-lucide="paperclip"></i>
+                  <span id="selectedFilename">document.pdf</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="clearDocumentEditor()">Replace</button>
+              </div>
+
+              <label for="docTextarea" class="form-label">Agreement Text Preview / Editor</label>
+              <textarea
+                id="docTextarea"
+                class="doc-textarea"
+                placeholder="Paste your Terms & Conditions, Hostel Agreement, Internship Offer Letter, Rental Lease, or Privacy Policy here..."
+              ></textarea>
+
+              <div class="editor-footer">
+                <span id="charCounter">0 characters • 0 words</span>
+                <span>Core Rule: Never invent missing clauses.</span>
+              </div>
+            </div>
+
+            <!-- Right Panel: Analysis Settings -->
+            <div class="card card-padded">
+              <h2 class="section-title" style="margin-bottom:4px;">Choose Analysis Mode</h2>
+              <p class="section-subtitle" style="margin-bottom:16px;">Select how the document should be interpreted</p>
+
+              <div class="mode-card selected" id="modeCardGuardrailed" onclick="selectAnalysisMode('guardrailed')">
+                <div class="mode-card-header">
+                  <div class="mode-card-title">
+                    <i data-lucide="shield-check" style="color:var(--indigo);"></i>
+                    Guardrailed AI Mode (V1)
+                  </div>
+                  <span class="badge badge-indigo">Recommended</span>
+                </div>
+                <ul>
+                  <li><i data-lucide="check" style="width:14px;height:14px;color:var(--low);"></i> Strict document-grounded analysis</li>
+                  <li><i data-lucide="check" style="width:14px;height:14px;color:var(--low);"></i> Exact source clause quotations</li>
+                  <li><i data-lucide="check" style="width:14px;height:14px;color:var(--low);"></i> Missing information identification</li>
+                </ul>
+              </div>
+
+              <div class="mode-card" id="modeCardRaw" onclick="selectAnalysisMode('raw')">
+                <div class="mode-card-header">
+                  <div class="mode-card-title">
+                    <i data-lucide="message-square-text" style="color:var(--medium);"></i>
+                    Raw AI Mode (V0)
+                  </div>
+                  <span class="badge badge-medium">General</span>
+                </div>
+                <ul>
+                  <li><i data-lucide="alert-circle" style="width:14px;height:14px;color:var(--medium);"></i> General plain-English summary</li>
+                  <li><i data-lucide="alert-circle" style="width:14px;height:14px;color:var(--medium);"></i> May omit clauses or generalize</li>
+                  <li><i data-lucide="alert-circle" style="width:14px;height:14px;color:var(--medium);"></i> Not strictly quotation-verified</li>
+                </ul>
+              </div>
+
+              <div style="margin:16px 0;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-size:0.8rem;font-weight:600;color:var(--navy);">Engine Status</span>
+                  <span id="analyzerEngineStatus"></span>
+                </div>
+                <p style="font-size:0.75rem;color:var(--text-secondary);line-height:1.45;">
+                  Without a Gemini API key, analysis runs 100% locally in your browser using the Offline Rule-Based Demo Engine. Your text never leaves your device.
+                </p>
+                <button class="btn btn-ghost btn-sm" style="margin-top:6px;padding-left:0;" onclick="navigateTo('settings')">
+                  <i data-lucide="key"></i> Configure optional Gemini API key
+                </button>
+              </div>
+
+              <button class="btn btn-primary btn-lg" id="analyzeSubmitBtn" style="width:100%;" onclick="runDocumentAnalysis()">
+                <i data-lucide="scan-search"></i> Analyze Document
+              </button>
+
+              <div class="progress-wrap" id="analysisProgressWrap">
+                <div class="progress-track">
+                  <div class="progress-fill" id="analysisProgressFill"></div>
+                </div>
+                <div class="progress-label" id="analysisProgressLabel">Preparing analysis...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             3. ANALYSIS RESULTS PAGE
+             ================================================ -->
+        <section class="page-section" id="page-results">
+          <div id="resultsEmptyState" class="card empty-state">
+            <div class="empty-state-icon"><i data-lucide="file-search"></i></div>
+            <h3>No Analysis Results Yet</h3>
+            <p>Upload a document, paste agreement text, or load one of our 6 realistic sample agreements to view structured findings.</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="navigateTo('analyze')">Analyze a Document</button>
+              <button class="btn btn-secondary" onclick="loadSampleAndAnalyze('hostel')">Try Hostel Sample</button>
+            </div>
+          </div>
+
+          <div id="resultsContent" style="display:none;">
+            <div class="card card-padded results-header-card">
+              <div>
+                <h2 class="section-title" style="font-size:1.25rem;">Document Analysis Complete</h2>
+                <div class="results-meta">
+                  <span><strong id="resFilename">Agreement</strong></span>
+                  <span>•</span>
+                  <span id="resDate">Today</span>
+                  <span>•</span>
+                  <span class="badge badge-indigo" id="resModeBadge">Guardrailed AI V1</span>
+                  <span class="badge badge-medium" id="resSourceBadge">Offline Demo Mode</span>
+                </div>
+                <p id="resSummaryText" style="margin-top:10px;font-size:0.86rem;color:var(--text-secondary);max-width:760px;"></p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-secondary" onclick="navigateTo('comparison')">
+                  <i data-lucide="git-compare"></i> Compare AI Modes
+                </button>
+                <button class="btn btn-primary" onclick="handleExportPdf()">
+                  <i data-lucide="download"></i> Download PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Raw AI Summary Notice -->
+            <div class="banner banner-warning" id="resultsRawWarningBox" style="display:none;">
+              <i data-lucide="alert-triangle"></i>
+              <div style="width:100%;">
+                <strong>Raw AI Mode – General AI Interpretation:</strong> This mode may omit details or produce unsupported interpretations. Below are also the structured Guardrailed findings for verification.
+                <div id="resultsRawSummaryContent" style="margin-top:8px;white-space:pre-wrap;font-size:0.82rem;background:rgba(255,255,255,0.65);padding:10px;border-radius:6px;"></div>
+              </div>
+            </div>
+
+            <!-- Risk Overview + Donut -->
+            <div class="results-overview-grid">
+              <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;">
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">High Risk</div>
+                    <div class="stat-value" id="resHighCount" style="color:var(--high);">0</div>
+                  </div>
+                  <div class="stat-icon high"><i data-lucide="alert-triangle"></i></div>
+                </div>
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Medium Risk</div>
+                    <div class="stat-value" id="resMedCount" style="color:var(--medium);">0</div>
+                  </div>
+                  <div class="stat-icon medium"><i data-lucide="shield-alert"></i></div>
+                </div>
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Low Risk</div>
+                    <div class="stat-value" id="resLowCount" style="color:var(--low);">0</div>
+                  </div>
+                  <div class="stat-icon low"><i data-lucide="check-circle-2"></i></div>
+                </div>
+                <div class="stat-card">
+                  <div>
+                    <div class="stat-label">Total Verified Findings</div>
+                    <div class="stat-value" id="resTotalCount">0</div>
+                  </div>
+                  <div class="stat-icon indigo"><i data-lucide="layers"></i></div>
+                </div>
+              </div>
+
+              <div class="card card-padded donut-card">
+                <div style="font-size:0.8rem;font-weight:700;color:var(--navy);">Risk Distribution</div>
+                <div class="donut-chart" id="riskDonutChart">
+                  <div class="donut-hole">
+                    <span class="donut-total" id="donutTotalNum">0</span>
+                    <span class="donut-label">Findings</span>
+                  </div>
+                </div>
+                <div class="donut-legend">
+                  <span><span class="status-dot" style="background:var(--high);"></span>High</span>
+                  <span><span class="status-dot" style="background:var(--medium);"></span>Medium</span>
+                  <span><span class="status-dot" style="background:var(--low);"></span>Low</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- THREE MAIN ANALYSIS CARDS -->
+            <div class="category-card">
+              <div class="category-card-header">
+                <div class="category-header-left">
+                  <div class="cat-icon amber"><i data-lucide="wallet"></i></div>
+                  <div>
+                    <h3>Hidden Charges</h3>
+                    <p>Additional payments, late fees, security deposit deductions, and financial conditions.</p>
+                  </div>
+                </div>
+                <span class="badge badge-medium" id="countHiddenCharges">0 findings</span>
+              </div>
+              <div class="category-body" id="cardHiddenChargesBody"></div>
+            </div>
+
+            <div class="category-card">
+              <div class="category-card-header">
+                <div class="category-header-left">
+                  <div class="cat-icon indigo"><i data-lucide="shield"></i></div>
+                  <div>
+                    <h3>Data / Privacy</h3>
+                    <p>Personal information collection, third-party sharing, monitoring, and data retention.</p>
+                  </div>
+                </div>
+                <span class="badge badge-indigo" id="countDataPrivacy">0 findings</span>
+              </div>
+              <div class="category-body" id="cardDataPrivacyBody"></div>
+            </div>
+
+            <div class="category-card">
+              <div class="category-card-header">
+                <div class="category-header-left">
+                  <div class="cat-icon blue"><i data-lucide="lock"></i></div>
+                  <div>
+                    <h3>Lock-in / Exit</h3>
+                    <p>Cancellation rules, notice periods, auto-renewals, refunds, and exit penalties.</p>
+                  </div>
+                </div>
+                <span class="badge badge-blue" id="countLockInExit">0 findings</span>
+              </div>
+              <div class="category-body" id="cardLockInExitBody"></div>
+            </div>
+
+            <!-- Smart Document Highlighting Split Review -->
+            <div id="splitReviewSection">
+              <div class="section-header" style="margin-top:28px;">
+                <div>
+                  <h3 class="section-title">Smart Document Highlighting</h3>
+                  <p class="section-subtitle">Inspect exact source sentences highlighted inside the original agreement</p>
+                </div>
+              </div>
+              <div class="split-review">
+                <div class="split-pane">
+                  <div class="split-pane-header">
+                    <span>Original Agreement Preview</span>
+                    <span class="badge badge-neutral">Source Text</span>
+                  </div>
+                  <div class="split-pane-body" id="splitDocPreview"></div>
+                </div>
+                <div class="split-pane">
+                  <div class="split-pane-header">
+                    <span>Highlighted Evidence</span>
+                    <span class="badge badge-indigo">Verified Quote</span>
+                  </div>
+                  <div class="split-pane-body" id="splitClauseDetail"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             4. AI COMPARISON PAGE
+             ================================================ -->
+        <section class="page-section" id="page-comparison">
+          <div class="banner banner-info">
+            <i data-lucide="git-compare"></i>
+            <div>
+              <strong>Raw AI (V0) vs Guardrailed AI (V1):</strong> Compare general AI summaries against strict, quotation-verified findings. Raw AI outputs are never presented as verified legal information.
+            </div>
+          </div>
+
+          <div id="compareEmpty" class="card empty-state">
+            <div class="empty-state-icon"><i data-lucide="git-compare"></i></div>
+            <h3>No Comparison Available</h3>
+            <p>Analyze a document first to compare Raw AI (V0) and Guardrailed AI (V1) outputs side-by-side.</p>
+            <button class="btn btn-primary" onclick="loadSampleAndAnalyze('internship')">Run Internship Sample Comparison</button>
+          </div>
+
+          <div class="comparison-grid" id="compareGrid" style="display:none;">
+            <div class="compare-panel">
+              <div class="compare-panel-head raw">
+                <div>
+                  <h3 style="font-size:0.98rem;color:var(--navy);">Raw AI Mode (V0)</h3>
+                  <span style="font-size:0.75rem;color:#92400E;">General AI Interpretation</span>
+                </div>
+                <span class="badge badge-medium">Unverified Statement</span>
+              </div>
+              <div class="compare-panel-body" style="white-space:pre-wrap;" id="compareRawOutput"></div>
+            </div>
+
+            <div class="compare-panel">
+              <div class="compare-panel-head guarded">
+                <div>
+                  <h3 style="font-size:0.98rem;color:var(--navy);">Guardrailed AI Mode (V1)</h3>
+                  <span style="font-size:0.75rem;color:var(--indigo);">Strict Document-Grounded Evidence</span>
+                </div>
+                <span class="badge badge-low">Supported by Document</span>
+              </div>
+              <div class="compare-panel-body" id="compareGuardedOutput"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             5. SAMPLE DOCUMENTS PAGE
+             ================================================ -->
+        <section class="page-section" id="page-samples">
+          <div class="banner banner-info">
+            <i data-lucide="files"></i>
+            <div>
+              <strong>Demonstration Content:</strong> All 6 sample agreements below are realistic educational examples. Click <em>Load Sample</em> to insert one into the analyzer workspace.
+            </div>
+          </div>
+          <div class="samples-grid" id="samplesGrid"></div>
+        </section>
+
+        <!-- ================================================
+             6. ANALYSIS HISTORY PAGE
+             ================================================ -->
+        <section class="page-section" id="page-history">
+          <div class="filter-bar">
+            <input type="text" class="form-input" id="historySearch" placeholder="Search document name..." oninput="renderHistoryPage()" />
+            <select class="form-select" id="historyModeFilter" onchange="renderHistoryPage()">
+              <option value="all">All Modes</option>
+              <option value="guardrailed">Guardrailed V1</option>
+              <option value="raw">Raw V0</option>
+            </select>
+            <select class="form-select" id="historySort" onchange="renderHistoryPage()">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+            <button class="btn btn-danger btn-sm" onclick="clearAllHistory()">
+              <i data-lucide="trash-2"></i> Clear History
+            </button>
+          </div>
+
+          <div id="historyEmpty" class="card empty-state">
+            <div class="empty-state-icon"><i data-lucide="history"></i></div>
+            <h3>No Saved Analyses Yet</h3>
+            <p>Completed document analyses will appear here so you can reopen reports or compare findings later.</p>
+            <button class="btn btn-primary" onclick="navigateTo('analyze')">Analyze First Document</button>
+          </div>
+
+          <div class="card" id="historyTableCard" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document Name</th>
+                    <th>Analysis Date</th>
+                    <th>Mode</th>
+                    <th>Findings</th>
+                    <th>Risk Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             7. SETTINGS PAGE
+             ================================================ -->
+        <section class="page-section" id="page-settings">
+          <div class="settings-grid">
+            <div class="card card-padded">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 class="section-title">Gemini API Configuration</h3>
+                <span id="geminiConnectionBadge"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apiKeyInput">Google Gemini API Key (Optional)</label>
+                <input type="password" id="apiKeyInput" class="form-input" placeholder="AIzaSy... (held in memory only)" autocomplete="off" />
+                <div class="form-hint">Never hardcoded or saved to localStorage. For production apps, route Gemini calls through a secure backend proxy.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="geminiModelSelect">Gemini Model</label>
+                <select id="geminiModelSelect" class="form-select">
+                  <option value="gemini-2.0-flash">gemini-2.0-flash (Recommended)</option>
+                  <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                  <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="applySettingsForm()">
+                <i data-lucide="save"></i> Apply Configuration
+              </button>
+            </div>
+
+            <div class="card card-padded">
+              <h3 class="section-title" style="margin-bottom:14px;">Analysis &amp; Privacy Preferences</h3>
+              <div class="form-group">
+                <label class="form-label" for="defaultModeSelect">Default Analysis Mode</label>
+                <select id="defaultModeSelect" class="form-select">
+                  <option value="guardrailed">Guardrailed AI Mode (V1) — Recommended</option>
+                  <option value="raw">Raw AI Mode (V0) — General Summary</option>
+                </select>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-size:0.85rem;font-weight:600;color:var(--navy);">Save Analysis History Locally</div>
+                  <div style="font-size:0.75rem;color:var(--text-secondary);">Stores reports in browser localStorage for easy revisit.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="saveHistoryToggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-size:0.85rem;font-weight:600;color:var(--navy);">Clear Stored History</div>
+                  <div style="font-size:0.75rem;color:var(--text-secondary);">Immediately remove all past reports from this browser.</div>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="clearAllHistory()">Clear</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             8. ABOUT PROJECT PAGE
+             ================================================ -->
+        <section class="page-section" id="page-about">
+          <div class="card card-padded" style="margin-bottom:18px;">
+            <h2 class="section-title" style="font-size:1.3rem;margin-bottom:8px;">What is Hidden Trap Finder AI?</h2>
+            <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
+              Hidden Trap Finder AI (Terms &amp; Conditions Translator) is an educational document analysis platform built to help students, employees, tenants, interns, and everyday users understand complicated legal agreements in plain English before signing.
+            </p>
+            <p style="font-size:0.86rem;color:var(--navy);font-weight:600;margin-top:10px;">
+              Core Principle: Never invent information. If a condition is absent from the supplied document, display "Not mentioned in the provided document."
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="card card-padded">
+              <div class="cat-icon amber" style="margin-bottom:12px;"><i data-lucide="wallet"></i></div>
+              <h3 class="section-title" style="margin-bottom:6px;">Hidden Charges</h3>
+              <p style="font-size:0.82rem;color:var(--text-secondary);">Detects late fees, non-refundable charges, security deposit deductions, maintenance costs, and escalating fees.</p>
+            </div>
+            <div class="card card-padded">
+              <div class="cat-icon indigo" style="margin-bottom:12px;"><i data-lucide="shield"></i></div>
+              <h3 class="section-title" style="margin-bottom:6px;">Data / Privacy</h3>
+              <p style="font-size:0.82rem;color:var(--text-secondary);">Flags personal data collection, third-party sharing, CCTV/biometric monitoring, and long retention periods.</p>
+            </div>
+            <div class="card card-padded">
+              <div class="cat-icon blue" style="margin-bottom:12px;"><i data-lucide="lock"></i></div>
+              <h3 class="section-title" style="margin-bottom:6px;">Lock-in / Exit</h3>
+              <p style="font-size:0.82rem;color:var(--text-secondary);">Surfaces minimum stay commitments, notice periods, auto-renewals, refund restrictions, and exit penalties.</p>
+            </div>
+          </div>
+
+          <div class="card card-padded">
+            <h3 class="section-title" style="margin-bottom:8px;">Technology Stack &amp; Privacy</h3>
+            <p style="font-size:0.84rem;color:var(--text-secondary);line-height:1.65;">
+              Built with <strong>HTML5, CSS3, Vanilla JavaScript, Lucide Icons, PDF.js, jsPDF</strong>, and optional <strong>Google Gemini API</strong> integration with strict JSON schema validation and automatic <strong>Offline Rule-Based Demo Fallback</strong>. In Offline Demo Mode, document text never leaves your browser. When a Gemini API key is configured, your document text is sent directly to Google's Gemini endpoint for analysis.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Global Legal Disclaimer Footer -->
+      <footer class="app-footer">
+        <strong>Legal Disclaimer:</strong> This application is an AI-powered document understanding tool intended for educational and informational purposes only. It does not provide professional legal advice and does not replace consultation with a qualified legal professional. AI and rule-based analysis may miss important conditions. Always review the original agreement before signing.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Sample Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Document Preview</h3>
+        <button class="icon-btn" onclick="closeModal()" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn btn-primary" id="modalLoadBtn">Load Into Analyzer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/samples.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
